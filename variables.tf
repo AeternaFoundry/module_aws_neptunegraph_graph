@@ -12,6 +12,10 @@ Optional:
     - region
     - replica_count
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vector_search_configuration (block):
         - vector_search_dimension (optional)
 EOT
@@ -26,6 +30,11 @@ EOT
     region              = optional(string)
     replica_count       = optional(number)
     tags                = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vector_search_configuration = optional(list(object({
       vector_search_dimension = optional(number)
     })))

@@ -11,6 +11,15 @@ resource "aws_neptunegraph_graph" "neptunegraph_graphs" {
   replica_count       = each.value.replica_count
   tags                = each.value.tags
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vector_search_configuration" {
     for_each = each.value.vector_search_configuration != null ? each.value.vector_search_configuration : []
     content {
